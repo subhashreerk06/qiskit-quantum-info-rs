@@ -1,4 +1,0 @@
-
-[test]
-pytest>=8
-qiskit==2.3.*

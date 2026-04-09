@@ -1,1 +1,0 @@
-qiskit_quantum_info_rs
