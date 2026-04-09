@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: qiskit-quantum-info-rs
+Version: 0.1.0
+Summary: Python-side differential and packaging harness for qiskit-quantum-info-rs
+Requires-Python: >=3.10
+Provides-Extra: test
+Requires-Dist: pytest>=8; extra == "test"
+Requires-Dist: qiskit==2.3.*; extra == "test"

@@ -1,0 +1,10 @@
+msrv = "1.85.0"
+avoid-breaking-exported-api = true
+check-private-items = true
+disallowed-methods = [
+    { path = "std::option::Option::unwrap", reason = "library code must not assume infallibility" },
+    { path = "std::result::Result::unwrap", reason = "library code must not assume infallibility" },
+    { path = "std::option::Option::expect", reason = "library code must not assume infallibility" },
+    { path = "std::result::Result::expect", reason = "library code must not assume infallibility" },
+]
+

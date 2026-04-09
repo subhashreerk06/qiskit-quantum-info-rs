@@ -1,0 +1,7 @@
+/target
+/Cargo.lock
+/.venv
+/.pytest_cache
+/python/.mypy_cache
+/python/.ruff_cache
+/.codex

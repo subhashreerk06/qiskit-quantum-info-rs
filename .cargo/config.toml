@@ -1,0 +1,10 @@
+[alias]
+xtask = "run -p xtask --"
+lint = "xtask lint"
+qa = "xtask qa"
+docs = "xtask docs"
+bench-smoke = "xtask bench-smoke"
+
+[build]
+target-dir = "target"
+
