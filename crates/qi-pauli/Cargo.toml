@@ -6,7 +6,10 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
+qi-core = { path = "../qi-core" }
+
+[dev-dependencies]
+proptest = "1.6.0"
 
 [lints]
 workspace = true
-

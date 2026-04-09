@@ -1,6 +1,6 @@
 //! Deterministic benchmark cases.
 
-use qi_core::{CoreError, SubsystemDims};
+use qi_core::{QiError, SubsystemSpec};
 
 /// A benchmark case with a stable name and validated dimensions.
 ///
@@ -20,13 +20,13 @@ use qi_core::{CoreError, SubsystemDims};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BenchmarkCase {
     name: &'static str,
-    dims: SubsystemDims,
+    dims: SubsystemSpec,
 }
 
 impl BenchmarkCase {
     /// Construct a benchmark case.
     #[must_use]
-    pub fn new(name: &'static str, dims: SubsystemDims) -> Self {
+    pub fn new(name: &'static str, dims: SubsystemSpec) -> Self {
         Self { name, dims }
     }
 
@@ -38,15 +38,15 @@ impl BenchmarkCase {
 
     /// Return the validated subsystem dimensions.
     #[must_use]
-    pub fn dims(&self) -> &SubsystemDims {
+    pub fn dims(&self) -> &SubsystemSpec {
         &self.dims
     }
 
     /// Return the repository smoke benchmark case.
-    pub fn smoke() -> Result<Self, CoreError> {
+    pub fn smoke() -> Result<Self, QiError> {
         Ok(Self::new(
             "subsystem_dims_total_dimension",
-            SubsystemDims::new(vec![2, 2, 2, 2])?,
+            SubsystemSpec::new(vec![2, 2, 2, 2])?,
         ))
     }
 }
@@ -54,10 +54,10 @@ impl BenchmarkCase {
 #[cfg(test)]
 mod tests {
     use super::BenchmarkCase;
-    use qi_core::CoreError;
+    use qi_core::QiError;
 
     #[test]
-    fn smoke_case_is_valid() -> Result<(), CoreError> {
+    fn smoke_case_is_valid() -> Result<(), QiError> {
         let case = BenchmarkCase::smoke()?;
         assert_eq!(case.name(), "subsystem_dims_total_dimension");
         assert_eq!(case.dims().total_dimension()?, 16);

@@ -7,6 +7,8 @@ license.workspace = true
 
 [dependencies]
 qi-core = { path = "../qi-core" }
+qi-pauli = { path = "../qi-pauli" }
+qi-testkit = { path = "../qi-testkit" }
 
 [dev-dependencies]
 criterion.workspace = true
@@ -18,3 +20,6 @@ workspace = true
 name = "smoke"
 harness = false
 
+[[bench]]
+name = "pauli"
+harness = false

@@ -75,6 +75,22 @@ impl DeterministicRng {
     pub fn next_u64(&mut self) -> u64 {
         self.rng.next_u64()
     }
+
+    /// Draw the next `u32` from the deterministic stream.
+    pub fn next_u32(&mut self) -> u32 {
+        self.rng.next_u32()
+    }
+
+    /// Draw a bounded `u32` uniformly from `0..upper_exclusive`.
+    ///
+    /// Returns `0` when `upper_exclusive == 0`.
+    #[must_use]
+    pub fn next_bounded_u32(&mut self, upper_exclusive: u32) -> u32 {
+        if upper_exclusive == 0 {
+            return 0;
+        }
+        (self.next_u64() % u64::from(upper_exclusive)) as u32
+    }
 }
 
 #[cfg(test)]

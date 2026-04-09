@@ -6,8 +6,11 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
+num-complex = "0.4.6"
 thiserror.workspace = true
+
+[dev-dependencies]
+proptest = "1.6.0"
 
 [lints]
 workspace = true
-

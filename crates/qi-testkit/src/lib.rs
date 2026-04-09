@@ -5,6 +5,11 @@
 //! The crate exists so randomized and differential tests can share a single
 //! deterministic seeding policy instead of ad hoc local choices.
 
+pub mod pauli;
 pub mod rng;
 
+pub use pauli::{
+    deterministic_pauli_corpus, wave2_fixture_json_pretty, wave2_fixture_set, PauliFixture,
+    PauliFixtureSet,
+};
 pub use rng::{DeterministicRng, Seed};

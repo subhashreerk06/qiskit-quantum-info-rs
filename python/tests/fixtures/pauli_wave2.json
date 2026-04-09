@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "label": "",
+      "num_qubits": 0,
+      "phase": 0,
+      "z_words": [],
+      "x_words": [],
+      "z_bits": [],
+      "x_bits": []
+    },
+    {
+      "label": "III",
+      "num_qubits": 3,
+      "phase": 0,
+      "z_words": [
+        0
+      ],
+      "x_words": [
+        0
+      ],
+      "z_bits": [
+        false,
+        false,
+        false
+      ],
+      "x_bits": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "label": "XYZ",
+      "num_qubits": 3,
+      "phase": 1,
+      "z_words": [
+        6
+      ],
+      "x_words": [
+        3
+      ],
+      "z_bits": [
+        false,
+        true,
+        true
+      ],
+      "x_bits": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "label": "-iYY",
+      "num_qubits": 2,
+      "phase": 3,
+      "z_words": [
+        3
+      ],
+      "x_words": [
+        3
+      ],
+      "z_bits": [
+        true,
+        true
+      ],
+      "x_bits": [
+        true,
+        true
+      ]
+    },
+    {
+      "label": "iIXYZ",
+      "num_qubits": 4,
+      "phase": 0,
+      "z_words": [
+        12
+      ],
+      "x_words": [
+        6
+      ],
+      "z_bits": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "x_bits": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "label": "iZIYIIX",
+      "num_qubits": 6,
+      "phase": 0,
+      "z_words": [
+        5
+      ],
+      "x_words": [
+        36
+      ],
+      "z_bits": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "x_bits": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "label": "-IXIIZIIIY",
+      "num_qubits": 9,
+      "phase": 3,
+      "z_words": [
+        272
+      ],
+      "x_words": [
+        258
+      ],
+      "z_bits": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "x_bits": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "label": "-iXIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIYZIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIX",
+      "num_qubits": 70,
+      "phase": 2,
+      "z_words": [
+        6442450944,
+        0
+      ],
+      "x_words": [
+        2147483649,
+        32
+      ],
+      "z_bits": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "x_bits": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    }
+  ]
+}
