@@ -1,5 +1,7 @@
 //! Packed row-major Pauli corpora.
 
+use std::cmp::Ordering;
+
 use qi_core::{Canonicalize, NumQubits, Phase4, QiError, Validate};
 
 use crate::pauli::{words_for_qubits, Pauli};
@@ -148,6 +150,65 @@ impl PackedPauliRows {
                 phase: self.phase[row],
             }
         })
+    }
+
+    /// Return the packed row-major `z` storage.
+    #[must_use]
+    pub fn z_storage(&self) -> &[u64] {
+        &self.z_words
+    }
+
+    /// Return the packed row-major `x` storage.
+    #[must_use]
+    pub fn x_storage(&self) -> &[u64] {
+        &self.x_words
+    }
+
+    /// Return the packed row-major phase storage.
+    #[must_use]
+    pub fn phase_storage(&self) -> &[u8] {
+        &self.phase
+    }
+
+    /// Return a new container gathering rows in the order given by `indices`.
+    pub fn gather_rows(&self, indices: &[usize]) -> Result<Self, QiError> {
+        let mut z_words = Vec::with_capacity(indices.len().saturating_mul(self.words_per_row));
+        let mut x_words = Vec::with_capacity(indices.len().saturating_mul(self.words_per_row));
+        let mut phase = Vec::with_capacity(indices.len());
+
+        for index in indices {
+            let Some(row) = self.row(*index) else {
+                return Err(QiError::LengthMismatch {
+                    context: "packed Pauli row gather index",
+                    expected: self.rows(),
+                    actual: *index,
+                });
+            };
+            z_words.extend_from_slice(row.z_words());
+            x_words.extend_from_slice(row.x_words());
+            phase.push(row.phase().value());
+        }
+
+        Self::new(NumQubits::new(self.num_qubits), z_words, x_words, phase)
+    }
+
+    /// Compare two row indices using canonical row order.
+    pub fn compare_rows(&self, left: usize, right: usize) -> Result<Ordering, QiError> {
+        let Some(left_row) = self.row(left) else {
+            return Err(QiError::LengthMismatch {
+                context: "packed Pauli left row index",
+                expected: self.rows(),
+                actual: left,
+            });
+        };
+        let Some(right_row) = self.row(right) else {
+            return Err(QiError::LengthMismatch {
+                context: "packed Pauli right row index",
+                expected: self.rows(),
+                actual: right,
+            });
+        };
+        Ok(super::pauli_list::compare_row_refs(left_row, right_row))
     }
 }
 

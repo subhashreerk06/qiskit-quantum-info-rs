@@ -23,3 +23,7 @@ harness = false
 [[bench]]
 name = "pauli"
 harness = false
+
+[[bench]]
+name = "sparse_pauli_op"
+harness = false

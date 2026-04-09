@@ -1,6 +1,6 @@
 //! State descriptors.
 
-use qi_core::SubsystemDims;
+use qi_core::SubsystemSpec;
 
 /// The high-level representation family for a state object.
 ///
@@ -41,14 +41,14 @@ pub enum StateRepresentation {
 /// - this type does not panic during construction or querying
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct StateShape {
-    subsystems: SubsystemDims,
+    subsystems: SubsystemSpec,
     representation: StateRepresentation,
 }
 
 impl StateShape {
     /// Construct a state descriptor.
     #[must_use]
-    pub fn new(subsystems: SubsystemDims, representation: StateRepresentation) -> Self {
+    pub fn new(subsystems: SubsystemSpec, representation: StateRepresentation) -> Self {
         Self {
             subsystems,
             representation,
@@ -57,7 +57,7 @@ impl StateShape {
 
     /// Return the subsystem dimensions.
     #[must_use]
-    pub fn subsystems(&self) -> &SubsystemDims {
+    pub fn subsystems(&self) -> &SubsystemSpec {
         &self.subsystems
     }
 
@@ -71,12 +71,12 @@ impl StateShape {
 #[cfg(test)]
 mod tests {
     use super::{StateRepresentation, StateShape};
-    use qi_core::{CoreError, SubsystemDims};
+    use qi_core::{QiError, SubsystemSpec};
 
     #[test]
-    fn state_shape_preserves_representation() -> Result<(), CoreError> {
+    fn state_shape_preserves_representation() -> Result<(), QiError> {
         let shape = StateShape::new(
-            SubsystemDims::new(vec![3, 5])?,
+            SubsystemSpec::new(vec![3, 5])?,
             StateRepresentation::DensityMatrix,
         );
         assert_eq!(shape.representation(), StateRepresentation::DensityMatrix);

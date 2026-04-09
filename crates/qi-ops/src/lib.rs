@@ -2,6 +2,8 @@
 #![deny(missing_docs)]
 //! Operator-shape contracts for arbitrary subsystem dimensions.
 
+pub mod operator;
 pub mod shape;
 
+pub use operator::Operator;
 pub use shape::OperatorSignature;

@@ -256,6 +256,42 @@ impl Pauli {
         self.adjoint()
     }
 
+    /// Return the entrywise complex conjugate of this Pauli.
+    ///
+    /// Complexity:
+    /// - `O(words_per_row)` because the packed words are cloned
+    ///
+    /// Panic safety:
+    /// - this method does not panic
+    #[must_use]
+    pub fn conjugate(&self) -> Self {
+        Self {
+            num_qubits: self.num_qubits,
+            z: self.z.clone(),
+            x: self.x.clone(),
+            phase: Phase4::new(-i32::from(self.phase.value())),
+        }
+    }
+
+    /// Return the transpose of this Pauli.
+    ///
+    /// Complexity:
+    /// - `O(words_per_row)` because the packed words are cloned
+    ///
+    /// Panic safety:
+    /// - this method does not panic
+    #[must_use]
+    pub fn transpose(&self) -> Self {
+        let yz_parity = parity_words_and(&self.z, &self.x);
+        let phase_shift = if yz_parity { 2 } else { 0 };
+        Self {
+            num_qubits: self.num_qubits,
+            z: self.z.clone(),
+            x: self.x.clone(),
+            phase: Phase4::new(i32::from(self.phase.value()) + phase_shift),
+        }
+    }
+
     /// Evolve this Pauli through a Clifford hook implementation.
     pub fn evolve_by<C>(&self, clifford: &C) -> Result<Self, QiError>
     where

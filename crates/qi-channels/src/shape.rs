@@ -1,6 +1,6 @@
 //! Channel descriptors.
 
-use qi_core::SubsystemDims;
+use qi_core::SubsystemSpec;
 
 /// The representation family for a channel object.
 ///
@@ -45,8 +45,8 @@ pub enum ChannelRepresentation {
 /// - this type is panic-free
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ChannelShape {
-    input: SubsystemDims,
-    output: SubsystemDims,
+    input: SubsystemSpec,
+    output: SubsystemSpec,
     representation: ChannelRepresentation,
 }
 
@@ -54,8 +54,8 @@ impl ChannelShape {
     /// Construct a channel descriptor.
     #[must_use]
     pub fn new(
-        input: SubsystemDims,
-        output: SubsystemDims,
+        input: SubsystemSpec,
+        output: SubsystemSpec,
         representation: ChannelRepresentation,
     ) -> Self {
         Self {
@@ -67,13 +67,13 @@ impl ChannelShape {
 
     /// Return the channel input dimensions.
     #[must_use]
-    pub fn input(&self) -> &SubsystemDims {
+    pub fn input(&self) -> &SubsystemSpec {
         &self.input
     }
 
     /// Return the channel output dimensions.
     #[must_use]
-    pub fn output(&self) -> &SubsystemDims {
+    pub fn output(&self) -> &SubsystemSpec {
         &self.output
     }
 
@@ -87,13 +87,13 @@ impl ChannelShape {
 #[cfg(test)]
 mod tests {
     use super::{ChannelRepresentation, ChannelShape};
-    use qi_core::{CoreError, SubsystemDims};
+    use qi_core::{QiError, SubsystemSpec};
 
     #[test]
-    fn channel_shape_exposes_validated_dimensions() -> Result<(), CoreError> {
+    fn channel_shape_exposes_validated_dimensions() -> Result<(), QiError> {
         let shape = ChannelShape::new(
-            SubsystemDims::new(vec![2, 2])?,
-            SubsystemDims::new(vec![4])?,
+            SubsystemSpec::new(vec![2, 2])?,
+            SubsystemSpec::new(vec![4])?,
             ChannelRepresentation::SuperOp,
         );
         assert_eq!(shape.input().len(), 2);

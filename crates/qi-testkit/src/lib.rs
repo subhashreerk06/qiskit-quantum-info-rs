@@ -9,7 +9,8 @@ pub mod pauli;
 pub mod rng;
 
 pub use pauli::{
-    deterministic_pauli_corpus, wave2_fixture_json_pretty, wave2_fixture_set, PauliFixture,
-    PauliFixtureSet,
+    deterministic_pauli_corpus, sparse_pauli_op_fixture_json_pretty, sparse_pauli_op_fixture_set,
+    wave2_fixture_json_pretty, wave2_fixture_set, PauliFixture, PauliFixtureSet,
+    SparsePauliOpFixture, SparsePauliOpFixtureSet,
 };
 pub use rng::{DeterministicRng, Seed};

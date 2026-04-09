@@ -7,6 +7,7 @@ license.workspace = true
 
 [dependencies]
 qi-core = { path = "../qi-core" }
+qi-ops = { path = "../qi-ops" }
 
 [dev-dependencies]
 proptest = "1.6.0"

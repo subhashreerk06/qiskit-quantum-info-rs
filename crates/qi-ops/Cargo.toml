@@ -10,4 +10,3 @@ qi-core = { path = "../qi-core" }
 
 [lints]
 workspace = true
-

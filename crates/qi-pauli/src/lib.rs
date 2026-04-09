@@ -11,8 +11,12 @@ pub mod axis;
 pub mod clifford;
 pub mod packed;
 pub mod pauli;
+pub mod pauli_list;
+pub mod sparse_op;
 
 pub use axis::PauliAxis;
 pub use clifford::CliffordPauliAction;
 pub use packed::{PackedPauliRowRef, PackedPauliRows};
 pub use pauli::{Pauli, MAX_DENSE_MATRIX_QUBITS};
+pub use pauli_list::PauliList;
+pub use sparse_op::{SparsePauliOp, SparsePauliTerm};
